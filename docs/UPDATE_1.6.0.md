@@ -1,9 +1,8 @@
-# DavaDesk 1.6.0 — oyna va clipboard tuzatishlari
+# DavaDesk 1.6.0
 
-## Linux’da yangilash
+## Update on Linux
 
-1. Eski DavaDesk’da Sozlamalar → DavaDesk’dan chiqish. × faqat panelni yig‘adi.
-2. Terminalda quyidagilarni bajaring (Node.js 22+, npm, git va wmctrl kerak):
+Quit the previous instance through Settings. Node.js 22+, npm, git and wmctrl are required.
 
 ```bash
 cd ~/Downloads
@@ -13,29 +12,29 @@ bash install.sh
 ~/.local/share/davadesk/launch.sh
 ```
 
-Agar DavaDesk-1.6.0 papkasi oldindan mavjud bo‘lsa, yangi bo‘sh papka nomini tanlang. Sudo bilan ishga tushirmang. Sozlamalarda v1.6.0 yozuvini tekshiring. Profil va ish papkasi saqlanadi.
+If that folder already exists, choose a new empty directory name. Run as your regular user. Check the version in Settings. Profile and workspace data are retained.
 
-## Oynani kengaytirish
+## Resize controls
 
-- Yuqoridagi □ tugmasi panelni ekran ish maydonigacha kengaytiradi; qayta bosish oldingi o‘lchamga qaytaradi.
-- Pastki o‘ng burchakdagi ◢ tutqichni bosib suring. Tutqich fokusda bo‘lsa strelka tugmalari ham ishlaydi.
-- Kengaytirish paytida avtomatik yig‘ilish vaqtincha to‘xtaydi. Qo‘yib yuborgandan keyin odatiy yig‘ilish qaytadi.
-- Oyna chetidagi 12 piksel resize hududi himoyalangan. Kursor undan tashqarida qolsa 0,6 soniyadan keyin panel yig‘iladi.
-- Oxirgi panel o‘lchami keyingi ishga tushishda tiklanadi. Qahramonning joyi alohida saqlanadi.
+- The square button expands the panel to the available desktop work area; pressing it again restores the previous size.
+- Drag the bottom-right resize grip. Arrow keys work while the grip is focused.
+- Automatic collapse pauses during resizing. The 12-pixel resize border is protected.
+- After the pointer leaves the protected area, normal collapse resumes after about 0.6 seconds.
+- Panel size and companion position are stored separately.
 
-## Copy / paste
+## Copy and paste
 
-1. Skrinshot yoki rasmni nusxalang; yoki fayl menejerida rasm, video, ZIP va boshqa fayllarni Ctrl+C qiling.
-2. DavaDesk’da kerakli AI’ga kiring, suhbatni oching.
-3. Suhbatda Ctrl+V (yoki Shift+Insert) bosing. AI panelidagi 📋 Qo‘yish tugmasi ham ishlaydi.
-4. Saytda biriktirish tugashini tekshirib, xabaringizni yuboring.
+1. Copy an image or screenshot, or copy files in the file manager.
+2. Open the desired provider and conversation.
+3. Press Ctrl+V, Shift+Insert or the explicit Paste button.
+4. Check that the provider accepted the attachment, then send your message.
 
-Oddiy matnning Ctrl+V amali saqlanadi. AI oynasida o‘ng tugma menyusidan matn yoki rasm nusxalash va qo‘yish ham mavjud. Clipboard faqat foydalanuvchi qo‘yish amalini bajarganda o‘qiladi; fonda kuzatilmaydi. Nusxalangan fayllar ko‘chirilmaydi yoki o‘chirilmaydi: ish papkasida nusxa yaratiladi.
+Plain-text paste remains available. Context menus support copying/pasting text and images. Clipboard access occurs only when you paste; it is not monitored in the background. Copied files are duplicated into the workspace rather than moved or deleted.
 
-Linux: GNOME/Nautilus va URI-list fayl clipboard formatlari. Windows: CF_HDROP va FileNameW. Videoning o‘zini fayl menejerida nusxalang; saytdagi “video havolasini nusxalash” faqat matnli URL bo‘ladi. Video formatlari va fayl hajmini AI xizmatining o‘zi belgilaydi. DavaDesk qabul qilinmaydigan formatni majburan yuklamaydi. Har bir fayl 100 MB gacha, bir safar 20 tagacha. Sayt interfeysi o‘zgarsa avtomatik biriktirish ishlamasligi mumkin.
+Linux supports GNOME/Nautilus and URI-list file clipboard formats; Windows supports CF_HDROP and FileNameW. Copying a video URL supplies text, not the video file. Providers determine accepted formats and limits. The local handoff limit is 20 files, 100 MB each.
 
-## Tekshiruv va paket holati
+## Validation and package status
 
-54 avtomatik test va Chromium’da haqiqiy renderer tekshiruvi o‘tdi: kattalashtirish, resize tutqichi, Qo‘yish tugmasi va kichik panel tartibi. Native GNOME/Windows clipboard hamda jonli AI xizmatlaridagi yuklashlar bu muhitda sinovdan o‘tkazilmagan.
+The earlier report records 54 automated tests and Chromium renderer interaction checks. Native GNOME/Windows clipboard operation and uploads to live providers were not tested in that environment.
 
-GitHub main manba kodi 1.6.0. Avvalgi v1.5.0 Release paketlari avtomatik yangilanmaydi. Windows uchun avvalgi portable EXE ushbu tuzatishlarni hali o‘z ichiga olmaydi; ushbu yangilash yo‘riqnomasi Linux uchun.
+The default-branch source is 1.6.0. Existing 1.5.0 releases are unchanged. The previous Windows portable package does not contain these fixes.

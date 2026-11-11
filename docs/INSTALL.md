@@ -1,29 +1,26 @@
-# DavaDesk 1.5.0 — o‘rnatish qo‘llanmasi
+# DavaDesk installation
 
 ## Windows 10/11 x64
 
-1. Releases bo‘limidan `DavaDesk_Windows_x64_v1.5.0.zip` faylini yuklang.
-2. ZIP ustida o‘ng tugma → **Extract All / Hammasini chiqarish**.
-3. Chiqarilgan `DavaDesk` papkasidagi **DavaDesk.exe** faylini oching. ZIP ichidan ishga tushirmang.
-4. Ismingizni kiriting → **Boshlash**.
-5. **AI xizmatlari** bo‘limidan xizmatni tanlang va o‘z akkauntingizga kiring.
-6. Ixtiyoriy: `Create-Desktop-Shortcut.cmd` ish stolida yorliq yaratadi.
+1. Download `DavaDesk_Windows_x64_v1.5.0.zip` from the repository's Releases page.
+2. Right-click the ZIP and select **Extract All**.
+3. Open `DavaDesk.exe` from the extracted folder.
+4. Enter a display name, open AI Services and sign in to the service you want to use.
+5. Optionally run `Create-Desktop-Shortcut.cmd`.
 
-**Node.js, npm yoki WSL alohida kerak emas.** EXE, DLL va `resources` papkasi birga turishi kerak. Bu portable paket: papkani boshqa joyga ko‘chirsangiz, yorliqni qayta yarating. ARM va 32-bit Windows uchun ushbu paket mo‘ljallanmagan.
+Keep the executable, DLLs and `resources/` together. No separate Node.js or WSL installation is required for this portable package. It is not intended for ARM or 32-bit Windows.
 
-### Barcha virtual ish stollari
+To show the application on all virtual desktops, open Task View with **Win+Tab**, right-click the DavaDesk window and choose **Show this window on all desktops**. Enable always-on-top in Settings if desired.
 
-DavaDesk panelini oching. **Win+Tab** → DavaDesk oynasi ustida o‘ng tugma → **Show this window on all desktops**. Ilovada **Sozlamalar → Doim tepada turish** ni yoqing. Windows tiliga qarab menyu nomi farq qiladi.
+### Update or remove
 
-### Yangilash / olib tashlash
+Quit through Settings; the window's close button only collapses the panel. Extract a new package into a separate directory and update the shortcut. To remove the portable app, quit it and delete its directory and shortcuts. User profiles and work files may be stored separately.
 
-Sozlamalardan **DavaDesk’dan chiqish** ni bosing. Yangi ZIPni alohida papkaga chiqaring, yangi EXEni oching va eski yorliqni yangilang. Faqat × tugmasi dasturni tugatmaydi, panelni yig‘adi. Olib tashlash uchun dasturni tugating, portable papka va yorliqni o‘chiring. Foydalanuvchi profili va ish fayllari alohida saqlanishi mumkin.
+The existing Windows package is version 1.5.0. The 1.6.0 source fixes are not automatically included.
 
-## Linux: Kali / Debian / Ubuntu oilasi
+## Linux
 
-Grafik ish stoli, internet, Node.js **22+**, npm va wmctrl kerak. Sof Wayland oyna joylashishini cheklashi mumkin; X11 yoki XWayland tavsiya qilinadi.
-
-### 1. Tizim paketlari
+Requirements: a graphical desktop, internet, Node.js 22+, npm and wmctrl. X11 or XWayland is recommended; pure Wayland can restrict window placement.
 
 ```bash
 sudo apt update
@@ -32,70 +29,56 @@ node -v
 npm -v
 ```
 
-`node -v` natijasi **v22 yoki yangiroq** bo‘lishi shart. Agar distributiv eski versiya bersa, [Node.js rasmiy yuklash sahifasi](https://nodejs.org/en/download) orqali Linux uchun qo‘llab-quvvatlanadigan versiyani o‘rnating, terminalni qayta oching va versiyani yana tekshiring. DavaDesk o‘rnatuvchisi eski Node.js bilan davom etmaydi.
+Confirm Node.js is version 22 or later. Distribution packages may be older; use a compatible Node.js installation before continuing.
 
-### 2. Paketni ochish
-
-Releases bo‘limidan `DavaDesk_Linux_v1.5.0.zip` ni Downloads papkasiga yuklang:
+### Install current source
 
 ```bash
-cd ~/Downloads
-unzip DavaDesk_Linux_v1.5.0.zip -d DavaDesk_1.5.0
-cd DavaDesk_1.5.0/DavaDesk
+git clone https://github.com/Muqimovdavronbek/DavaDesk.git
+cd DavaDesk
 bash install.sh
-```
-
-Downloads papkangiz boshqa nomda bo‘lsa, `cd` yo‘lini moslang. `install.sh` va dasturni **sudo bilan ishlatmang**. O‘rnatuvchi Electron va Codex’ni internetdan yuklaydi. Paket ichida Linux runtime yo‘q.
-
-### 3. Ishga tushirish
-
-Ilovalar menyusidan **DavaDesk** ni tanlang yoki:
-
-```bash
 ~/.local/share/davadesk/launch.sh
 ```
 
-Agar `XDG_DATA_HOME` maxsus o‘zgartirilgan bo‘lsa, o‘rnatuvchi oxirida ko‘rsatgan yo‘lni ishlating. Ismingizni saqlang va AI xizmatiga kiring.
+Do not run the installer or application with sudo. The installer downloads Electron and Codex dependencies. If `XDG_DATA_HOME` is customized, use the location printed by the installer.
 
-### Yangilash
+### Update
 
-Eski DavaDesk’da **Sozlamalar → DavaDesk’dan chiqish**. Yangi paketni alohida papkaga chiqaring va `bash install.sh` ni qayta bajaring. O‘rnatuvchi dastur fayllarini yangilaydi; ish papkasi va akkaunt sessiyalarini o‘chirmaydi.
+Quit the old instance through Settings, download the new source into a separate folder and run `bash install.sh` again. Application files are updated; workspace files and provider sessions are retained.
 
-### Olib tashlash
+### Uninstall
 
 ```bash
 bash ~/.local/share/davadesk/uninstall.sh
 ```
 
-Tasdiqlash uchun `y` kiriting. Ish papkasi va profil saqlanadi.
+Enter `y` when prompted. Profile and workspace data are retained.
 
-## Kundalik foydalanish
+## Daily use
 
-| Amal | Qanday bajariladi |
+| Action | How |
 | --- | --- |
-| Panelni ochish | Qahramonni bir marta bosing |
-| Joyini o‘zgartirish | Qahramonni bosib suring |
-| Panelni yig‘ish | Kursorni tashqariga olib chiqing, taxminan 0,6 soniya kuting |
-| Tezkor ochish | Ctrl+Alt+Space, tizimda bo‘sh bo‘lsa |
-| Ismni o‘zgartirish | Sozlamalar → Profil |
-| Fayl biriktirish | AI’ni tanlang, faylni qahramon ustiga tashlang |
-| Mahalliy vazifa | Vazifalar → ChatGPT bilan kirish → ish papkasi va ruxsatni tanlash |
-| To‘liq chiqish | Sozlamalar → DavaDesk’dan chiqish |
+| Open panel | Click the companion |
+| Move companion | Drag it |
+| Collapse panel | Move the pointer outside and wait about 0.6 seconds |
+| Quick access | Ctrl+Alt+Space, if available |
+| Change name | Settings → Profile |
+| Attach a file | Choose a provider and drop a file onto the companion |
+| Local task | Tasks → sign in → choose workspace and permissions |
+| Quit | Settings → Quit DavaDesk |
 
-Fayl tanlash dialogi, surish va birinchi ism kiritish paytida avtomatik yig‘ilish vaqtincha to‘xtaydi. Bir safar 20 tagacha, har biri 100 MB gacha fayl olinadi; provayderning chegarasi pastroq bo‘lishi mumkin. ZIP ochilmaydi. Xabar avtomatik yuborilmaydi.
+File dialogs, dragging and first-run name entry temporarily suspend automatic collapse. The handoff accepts up to 20 files, 100 MB each; providers can impose smaller limits. ZIP contents are not extracted. DavaDesk does not automatically send the message.
 
-## Muammolarni hal qilish
+## Troubleshooting
 
-| Muammo | Tekshirish |
+| Problem | Check |
 | --- | --- |
-| Eski versiya ochildi | Eski jarayondan to‘liq chiqing; yangi papkadagi EXE/launch.sh’ni oching; eski yorliqni yangilang |
-| Windows DLL topilmadi | ZIPni to‘liq qayta chiqaring; EXEni yolg‘iz ko‘chirmang |
-| Windows himoya ogohlantirishi | Paket imzolanmagan bo‘lishi mumkin; manba va SHA256’ni tekshiring. Tizim himoyasini o‘chirmang |
-| Linux Electron yuklanmadi | Quyidagi repair buyruqlarini bajaring |
-| Linux ish stollarida yo‘q | wmctrl borligini, X11/XWayland sessiyasini va Doim tepada turish sozlamasini tekshiring |
-| Login ishlamadi | Xizmatning Brauzerda tugmasini ishlating; tashqi brauzer sessiyasi alohida |
-| Fayl yuklanmadi | Akkauntga kiring, saytning biriktirish menyusini oching va Qayta urinish; kerak bo‘lsa qo‘lda biriktiring |
-| Kursor chiqqanda yig‘ilmadi | Ismni saqlang, fayl dialogini yoping; OS va ish stoli nomi bilan xato haqida yozing |
+| Old version opens | Quit the old process; launch from the new directory and update shortcuts |
+| Missing Windows DLL | Extract the complete ZIP; do not move the EXE alone |
+| Linux Electron download fails | Run the repair commands below |
+| Missing on virtual desktops | Check wmctrl, X11/XWayland and always-on-top |
+| Provider login fails | Use the provider's external-browser control; browser sessions are separate |
+| Attachment fails | Sign in, retry, then attach manually if needed |
 
 ```bash
 cd ~/.local/share/davadesk
@@ -103,18 +86,14 @@ bash repair-electron.sh
 bash launch.sh
 ```
 
-## Yuklamani tekshirish
+For downloaded release archives, compare SHA-256 against the release manifest:
 
-Release’dagi `SHA256SUMS.txt` bilan natijani solishtiring.
-
-Windows PowerShell:
 ```powershell
 Get-FileHash .\DavaDesk_Windows_x64_v1.5.0.zip -Algorithm SHA256
 ```
 
-Linux:
 ```bash
 sha256sum DavaDesk_Linux_v1.5.0.zip
 ```
 
-Avtomatik testlar haqiqiy Windows/Wayland yoki jonli AI fayl yuklash sinovlarining o‘rnini bosmaydi. Ushbu platforma sinovlari hali bajarilmagan.
+Automated checks do not establish native Windows/Wayland behavior or successful uploads to live provider accounts.

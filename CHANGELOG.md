@@ -14,7 +14,7 @@
 - Windows Codex executable discovery, task process termination and startup integration.
 - Platform-specific status and guidance for virtual desktops.
 - Linux source/install package based on the same 1.5.0 source.
-- English project overview, Uzbek installation guide and interface screenshots.
+- Project overview, installation guide and interface screenshots.
 - 45 automated tests passed. Native OS and live-provider validation remains outstanding.
 
 ## 1.4.0

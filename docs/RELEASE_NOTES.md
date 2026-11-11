@@ -9,6 +9,6 @@ DavaDesk is an animated desktop companion with 11 AI service choices, a movable 
 - Linux: DavaDesk_Linux_v1.5.0.zip. Requires Node.js 22+, npm, wmctrl and a graphical desktop. Extract and run bash install.sh as a regular user.
 - SHA256SUMS.txt: verify downloaded archives.
 
-See docs/INSTALL.md for the complete installation guide. Windows users must manually enable Show this window on all desktops in Task View. Provider logins and file support remain service-specific.
+See [the installation guide](INSTALL.md) for the complete installation guide. Windows users must manually enable Show this window on all desktops in Task View. Provider logins and file support remain service-specific.
 
 45 automated tests passed. Native Windows/Linux workspace behavior and live AI uploads have not been verified in the build environment. This release is intended for initial testing and feedback.
